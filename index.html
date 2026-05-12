@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox | Get Robux</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: #0b0c0e; color: #ffffff; padding-bottom: 50px; overflow-x: hidden; }
+        
+        .navbar { height: 55px; background: #1a1b1d; display: flex; align-items: center; padding: 0 15px; justify-content: space-between; border-bottom: 1px solid #2a2d32; position: sticky; top: 0; z-index: 100; }
+        .robux-display { display: flex; align-items: center; gap: 4px; font-weight: bold; cursor: pointer; }
+        .robux-display img { width: 22px; height: 22px; aspect-ratio: 1/1; object-fit: contain; }
+        .nav-right { display: flex; gap: 15px; align-items: center; }
+
+        .container { width: 92%; max-width: 450px; margin: 0 auto; }
+        .hero { text-align: center; padding: 30px 0; }
+        .hero h1 { font-size: 28px; font-weight: 800; line-height: 1.1; }
+        .section-title { font-size: 14px; font-weight: bold; margin: 20px 0 10px 0; }
+
+        .card { background: #1a1c20; border-radius: 10px; padding: 12px 15px; margin-bottom: 8px; border: 1px solid #2a2d32; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+        .val-group { display: flex; flex-direction: column; }
+        .val-main { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+        .val-main img { width: 20px; height: 20px; aspect-ratio: 1/1; object-fit: contain; }
+        .val-sub { font-size: 11px; color: #8a8d91; margin-left: 26px; }
+        .price-group { text-align: right; }
+        .bonus-badge { color: #00ff00; font-size: 11px; font-weight: bold; display: block; }
+        .price-btn { font-size: 14px; font-weight: bold; }
+
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
+        .modal { background: #1a1c20; width: 100%; max-width: 400px; border-radius: 12px; border: 1px solid #2a2d32; overflow: hidden; position: relative;}
+        
+        .modal-header { padding: 15px; border-bottom: 1px solid #2a2d32; display: flex; justify-content: space-between; align-items: center; }
+        .header-bal-area { display: flex; align-items: center; gap: 8px; margin-left: auto; margin-right: 15px; }
+        .header-bal-area img { width: 18px; height: 18px; }
+
+        .modal-body { padding: 20px; }
+        input { background: #111214; border: 1px solid #2a2d32; padding: 12px; border-radius: 8px; color: white; width: 100%; margin-bottom: 15px; outline: none; }
+        .btn-blue { background: #0066ff; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; width: 100%; cursor: pointer;}
+        
+        #error-msg { color: #ff4d4d; font-size: 11px; margin-top: -10px; margin-bottom: 15px; display: none; font-weight: bold; }
+
+        .loader { border: 4px solid #222; border-top: 4px solid #0066ff; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        #toast { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: #1a1c20; padding: 12px 25px; border-radius: 50px; display: flex; align-items: center; gap: 10px; transition: 0.5s; z-index: 9999; border: 1px solid #333; }
+        
+        .avatar-img-result { width: 35px; height: 35px; border-radius: 50%; object-fit: cover; }
+        .loader-small { width: 20px; height: 20px; border: 2px solid #444; border-top: 2px solid #0066ff; border-radius: 50%; animation: spin 1s linear infinite; display: inline-block; }
+    </style>
+</head>
+<body>
+
+    <div id="toast">
+        <div style="background:#00ff00; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:black; font-size:14px; font-weight:bold;">✓</div>
+        <span id="toast-msg">Success!</span>
+    </div>
+
+    <div class="navbar">
+        <div class="robux-display">
+            <img src="https://node-runner--bisper.replit.app/robuxicon.png"> 
+            <span id="nav-bal">5.000</span>
+        </div>
+        <div class="nav-right">
+            <span class="setting-icon" onclick="openSettings()" style="cursor:pointer;">⚙️</span>
+            <button style="background:#232527; border:1px solid #444; color:white; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:bold; cursor:pointer;" onclick="openSend()">Send</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="hero"><h1>Enjoy up to<br>25% more Robux</h1></div>
+        <p class="section-title">Robux packages</p>
+        
+        <div class="card">
+            <div class="val-group"><div class="val-main"><img src="https://node-runner--bisper.replit.app/robuxicon.png"> 24.000</div><div class="val-sub">22.500 + 1.500 bonus</div></div>
+            <div class="price-group"><span class="bonus-badge">+ 1.500 more</span><div class="price-btn">$199.99</div></div>
+        </div>
+        <div class="card">
+            <div class="val-group"><div class="val-main"><img src="https://node-runner--bisper.replit.app/robuxicon.png"> 11.000</div><div class="val-sub">10.000 + 1.000 bonus</div></div>
+            <div class="price-group"><span class="bonus-badge">+ 1.000 more</span><div class="price-btn">$99.99</div></div>
+        </div>
+        <div class="card">
+            <div class="val-group"><div class="val-main"><img src="https://node-runner--bisper.replit.app/robuxicon.png"> 5.250</div><div class="val-sub">4.500 + 750 bonus</div></div>
+            <div class="price-group"><span class="bonus-badge">+ 750 more</span><div class="price-btn">$49.99</div></div>
+        </div>
+        <div class="card">
+            <div class="val-group"><div class="val-main"><img src="https://node-runner--bisper.replit.app/robuxicon.png"> 3.625</div><div class="val-sub">3.150 + 475 bonus</div></div>
+            <div class="price-group"><span class="bonus-badge">+ 475 more</span><div class="price-btn">$34.99</div></div>
+        </div>
+        <div class="card">
+            <div class="val-group"><div class="val-main"><img src="https://node-runner--bisper.replit.app/robuxicon.png"> 2.000</div><div class="val-sub">1.700 + 300 bonus</div></div>
+            <div class="price-group"><span class="bonus-badge">+ 300 more</span><div class="price-btn">$19.99</div></div>
+        </div>
+        <div class="card">
+            <div class="val-group"><div class="val-main"><img src="https://node-runner--bisper.replit.app/robuxicon.png"> 1.500</div><div class="val-sub">1.200 + 300 bonus</div></div>
+            <div class="price-group"><span class="bonus-badge">+ 300 more</span><div class="price-btn">$14.99</div></div>
+        </div>
+        <div class="card">
+            <div class="val-group"><div class="val-main"><img src="https://node-runner--bisper.replit.app/robuxicon.png"> 1.000</div><div class="val-sub">800 + 200 bonus</div></div>
+            <div class="price-group"><span class="bonus-badge">For you</span><div class="price-btn">$9.99</div></div>
+        </div>
+        <div class="card">
+            <div class="val-group"><div class="val-main"><img src="https://node-runner--bisper.replit.app/robuxicon.png"> 500</div><div class="val-sub">400 + 100 bonus</div></div>
+            <div class="price-group"><span class="bonus-badge">+ 100 more</span><div class="price-btn">$4.99</div></div>
+        </div>
+    </div>
+
+    <div class="overlay" id="settingsOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <span style="font-weight:bold;">Dashboard Settings</span>
+                <span onclick="closeAll()" style="cursor:pointer; font-size:20px;">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p style="font-size:11px; color:#888; margin-bottom:5px;">SET BALANCE</p>
+                <input type="number" id="input-bal" value="5000">
+                <button class="btn-blue" onclick="saveSettings()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="sendOverlay">
+        <div class="modal" style="max-width:360px;">
+            <div class="modal-header">
+                <span style="font-weight:bold;">Send Robux</span>
+                <div class="header-bal-area">
+                    <img src="https://node-runner--bisper.replit.app/robuxicon.png">
+                    <span id="modal-bal-display" style="font-weight:bold; font-size:14px;">5.000</span>
+                </div>
+                <span onclick="closeAll()" style="cursor:pointer; font-size:22px;">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="step-1">
+                    <input type="text" id="search-box" placeholder="Search by username" onkeyup="doSearch()">
+                    <p id="error-msg" style="display:none;">Username not found on Roblox!</p>
+                    <div id="search-res" style="display:none; background:#23252b; padding:12px; border-radius:10px; align-items:center; justify-content:space-between;">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <div id="av-icon-container" style="width:35px; height:35px; border-radius:50%; background:#444; display:flex; align-items:center; justify-content:center; font-weight:bold;">?</div>
+                            <div id="res-name" style="font-weight:bold;">User</div>
+                        </div>
+                        <span onclick="goToSend()" style="color:#0066ff; font-weight:bold; cursor:pointer;">Select</span>
+                    </div>
+                </div>
+                <div id="step-2" style="display:none; text-align:center;">
+                    <p style="margin-bottom:15px; color:#888;">Sending to <b id="target-user" style="color:white;"></b></p>
+                    <div style="display:flex; align-items:center; justify-content:center; gap:5px; margin-bottom:20px;">
+                        <img src="https://node-runner--bisper.replit.app/robuxicon.png" style="width:25px;">
+                        <input type="number" id="send-amt" value="100" style="width:100px; font-size:24px; margin:0; text-align:center; border:none; background:none; color:white; outline:none;">
+                    </div>
+                    <button class="btn-blue" onclick="processSend()">Confirm Send</button>
+                </div>
+                <div id="step-3" style="display:none; text-align:center; padding:20px;">
+                    <div class="loader"></div>
+                    <p style="margin-top:15px;">Processing...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentBal = 5000;
+        let selectedUserData = null;
+
+        // CORS proxy gratis
+        const CORS_PROXY = 'https://cors-anywhere.herokuapp.com/';
+        
+        function updateAllBal() {
+            let formatted = currentBal.toLocaleString('id-ID');
+            document.getElementById('nav-bal').innerText = formatted;
+            document.getElementById('modal-bal-display').innerText = formatted;
+            document.getElementById('input-bal').value = currentBal;
+        }
+
+        function openSettings() { document.getElementById('settingsOverlay').style.display = 'flex'; }
+        
+        function openSend() { 
+            updateAllBal();
+            document.getElementById('sendOverlay').style.display = 'flex'; 
+        }
+        
+        function closeAll() { 
+            document.querySelectorAll('.overlay').forEach(o => o.style.display = 'none'); 
+            document.getElementById('step-1').style.display = 'block';
+            document.getElementById('step-2').style.display = 'none';
+            document.getElementById('step-3').style.display = 'none';
+            document.getElementById('error-msg').style.display = 'none';
+            document.getElementById('search-box').value = "";
+            document.getElementById('search-res').style.display = 'none';
+            selectedUserData = null;
+        }
+
+        function saveSettings() {
+            currentBal = parseInt(document.getElementById('input-bal').value);
+            updateAllBal();
+            closeAll();
+        }
+
+        async function fetchRobloxAvatar(username) {
+            try {
+                // pake proxy buat tembus CORS
+                const userRes = await fetch(`${CORS_PROXY}https://api.roblox.com/users/get-by-username?username=${username}`);
+                const userData = await userRes.json();
+                
+                if (!userData || !userData.Id) return null;
+                
+                const thumbRes = await fetch(`${CORS_PROXY}https://thumbnails.roblox.com/v1/users/avatar?userIds=${userData.Id}&size=100x100&format=Png&isCircular=false`);
+                const thumbData = await thumbRes.json();
+                
+                let avatarUrl = '';
+                if (thumbData.data && thumbData.data[0] && thumbData.data[0].imageUrl) {
+                    avatarUrl = thumbData.data[0].imageUrl;
+                }
+                
+                return {
+                    userId: userData.Id,
+                    username: userData.Username,
+                    avatarUrl: avatarUrl
+                };
+            } catch(e) {
+                console.log('Fetch error:', e);
+                return null;
+            }
+        }
+
+        async function doSearch() {
+            let val = document.getElementById('search-box').value.trim();
+            let res = document.getElementById('search-res');
+            let errorMsg = document.getElementById('error-msg');
+            let avContainer = document.getElementById('av-icon-container');
+            let resName = document.getElementById('res-name');
+            
+            if(val.length < 3) {
+                errorMsg.style.display = 'none';
+                res.style.display = 'none';
+                selectedUserData = null;
+                return;
+            }
+            
+            errorMsg.style.display = 'none';
+            res.style.display = 'flex';
+            
+            // Tampilkan loading
+            avContainer.innerHTML = '<div class="loader-small"></div>';
+            avContainer.style.background = 'transparent';
+            resName.innerText = 'Loading...';
+            
+            const userData = await fetchRobloxAvatar(val);
+            
+            if(userData && userData.userId) {
+                resName.innerText = userData.username;
+                if(userData.avatarUrl) {
+                    avContainer.innerHTML = `<img src="${userData.avatarUrl}" class="avatar-img-result" onerror="this.style.display='none';this.parentNode.innerHTML='${userData.username[0].toUpperCase()}';this.parentNode.style.background='#444';">`;
+                    avContainer.style.background = 'transparent';
+                } else {
+                    avContainer.innerHTML = userData.username[0].toUpperCase();
+                    avContainer.style.background = '#444';
+                }
+                selectedUserData = userData;
+            } else {
+                // fallback pake inisial
+                resName.innerText = val;
+                avContainer.innerHTML = val[0].toUpperCase();
+                avContainer.style.background = '#444';
+                selectedUserData = { username: val, userId: null, avatarUrl: null };
+            }
+        }
+
+        function goToSend() {
+            if(!selectedUserData) {
+                let username = document.getElementById('res-name').innerText;
+                if(username && username !== 'Loading...' && username !== 'User') {
+                    selectedUserData = { username: username, userId: null, avatarUrl: null };
+                } else {
+                    showToast('Select a user first!');
+                    return;
+                }
+            }
+            document.getElementById('step-1').style.display = 'none';
+            document.getElementById('step-2').style.display = 'block';
+            document.getElementById('target-user').innerText = selectedUserData.username;
+        }
+
+        function processSend() {
+            let amt = parseInt(document.getElementById('send-amt').value);
+            if(isNaN(amt) || amt <= 0) {
+                showToast('Enter valid amount!');
+                return;
+            }
+            if(amt > currentBal) {
+                showToast('Insufficient balance!');
+                return;
+            }
+            document.getElementById('step-2').style.display = 'none';
+            document.getElementById('step-3').style.display = 'block';
+            setTimeout(() => {
+                currentBal -= amt;
+                updateAllBal();
+                closeAll();
+                showToast(`Sent ${amt.toLocaleString('id-ID')} Robux to ${selectedUserData?.username || 'user'}!`);
+            }, 2000);
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            t.style.top = '20px';
+            setTimeout(() => { t.style.top = '-100px'; }, 3000);
+        }
+        
+        updateAllBal();
+    </script>
+</body>
+</html>
